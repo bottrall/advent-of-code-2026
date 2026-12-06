@@ -131,7 +131,6 @@ PLATFORMS
 DEPENDENCIES
   rake (~> 13.4)
   rbs (~> 4.2)
-  rbs-inline (~> 0.14)
   rubocop-bottrall (~> 0.2)
   rubocop-rbs_inline (~> 2.0)
   steep (~> 2.1)

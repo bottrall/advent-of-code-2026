@@ -3,9 +3,7 @@
 D = Steep::Diagnostic
 
 target :lib do
-  signature 'sig/generated'
-
-  check 'lib'
+  check 'lib', inline: true
 
   configure_code_diagnostics(D::Ruby.all_error)
 end
