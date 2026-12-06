@@ -1,13 +1,19 @@
 # frozen_string_literal: true
 
-module Input
+class Input
+  # @rbs @day: Integer
+
   DIRECTORY = File.join(File.dirname(__FILE__, 2), 'inputs') #: String
 
   # @rbs day: Integer
-  # @rbs return: String
-  def self.path(day) = File.join(DIRECTORY, format('day%02d.txt', day))
+  # @rbs return: void
+  def initialize(day)
+    @day = day
+  end
 
-  # @rbs day: Integer
   # @rbs return: String
-  def self.read(day) = File.read(path(day))
+  def path = File.join(DIRECTORY, format('day%02d.txt', @day))
+
+  # @rbs return: String
+  def read = File.read(path)
 end

@@ -1,15 +1,21 @@
 # frozen_string_literal: true
 
-module Day06
+class Day06
+  # @rbs @input: String
+
   # @rbs input: String
+  # @rbs return: void
+  def initialize(input)
+    @input = input
+  end
+
   # @rbs return: Integer
-  def self.part1(input)
+  def part1
     raise NotImplementedError
   end
 
-  # @rbs input: String
   # @rbs return: Integer
-  def self.part2(input)
+  def part2
     raise NotImplementedError
   end
 end

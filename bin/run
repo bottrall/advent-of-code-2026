@@ -6,11 +6,11 @@ require_relative '../lib/input'
 day = Integer(ARGV.fetch(0) { abort 'usage: bin/run DAY [PART]' }, 10)
 parts = ARGV[1] ? [Integer(ARGV[1], 10)] : [1, 2]
 name = format('day%02d', day)
+input = Input.new(day)
 
-abort "#{Input.path(day)} is empty: paste your input in or run bin/fetch #{day}" unless File.size?(Input.path(day))
+abort "#{input.path} is empty: paste your input in or run bin/fetch #{day}" unless File.size?(input.path)
 
 require_relative "../lib/#{name}"
 
-solution = Object.const_get(name.capitalize)
-input = Input.read(day)
-parts.each { |part| puts "Part #{part}: #{solution.public_send(:"part#{part}", input)}" }
+solution = Object.const_get(name.capitalize).new(input.read)
+parts.each { |part| puts "Part #{part}: #{solution.public_send(:"part#{part}")}" }
