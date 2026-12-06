@@ -1,0 +1,11 @@
+# Generated from lib/day01.rb with RBS::Inline
+
+module Day01
+  # @rbs input: String
+  # @rbs return: Integer
+  def part1: (String input) -> Integer
+
+  # @rbs input: String
+  # @rbs return: Integer
+  def part2: (String input) -> Integer
+end

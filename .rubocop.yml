@@ -1,0 +1,24 @@
+plugins:
+  - rubocop-rbs_inline
+
+inherit_gem:
+  rubocop-bottrall:
+    - config/base.yml
+    - config/rbs-inline.yml
+
+inherit_mode:
+  merge:
+    - Include
+
+AllCops:
+  Include:
+    - 'bin/run'
+  Exclude:
+    - 'sig/**/*'
+    - 'tmp/**/*'
+    - 'vendor/**/*'
+
+Style/RbsInline:
+  Mode: opt_out
+  Include:
+    - 'lib/**/*.rb'

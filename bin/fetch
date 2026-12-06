@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ $# -ne 1 ]; then
+  echo "usage: bin/fetch DAY" >&2
+  exit 1
+fi
+
+if [ -f .env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+fi
+
+if [ -z "${AOC_SESSION:-}" ]; then
+  echo "AOC_SESSION is not set: put your adventofcode.com session cookie in .env" >&2
+  exit 1
+fi
+
+day=$((10#$1))
+output="inputs/$(printf 'day%02d' "$day").txt"
+
+if [ -s "$output" ]; then
+  echo "$output already exists"
+  exit 0
+fi
+
+mkdir -p inputs
+curl --fail --silent --show-error \
+  --user-agent "github.com/bottrall/advent-of-code-2026 bin/fetch" \
+  --cookie "session=$AOC_SESSION" \
+  --output "$output" \
+  "https://adventofcode.com/2026/day/$day/input"
+echo "wrote $output"

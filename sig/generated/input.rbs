@@ -1,0 +1,13 @@
+# Generated from lib/input.rb with RBS::Inline
+
+module Input
+  DIRECTORY: String
+
+  # @rbs day: Integer
+  # @rbs return: String
+  def path: (Integer day) -> String
+
+  # @rbs day: Integer
+  # @rbs return: String
+  def read: (Integer day) -> String
+end
