@@ -11,7 +11,13 @@ class Day01
 
   # @rbs return: Integer
   def part1
-    raise NotImplementedError
+    @input
+      .split
+      .map(&:to_i)
+      .tally
+      .max_by(3, &:last)
+      .map(&:first)
+      .inject { |product, value| product * value }
   end
 
   # @rbs return: Integer
