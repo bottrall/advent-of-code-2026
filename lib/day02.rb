@@ -14,13 +14,29 @@ class Day02
 
   # @rbs return: Integer
   def part1
-    ['r', *@input.strip.chars].each_cons(2).sum do |from, to|
-      ((POSITIONS.fetch(to) - POSITIONS.fetch(from) - 1) % SEQUENCE.size) + 1
-    end
+    program
+      .each_cons(2)
+      .sum { distance(it) }
   end
 
   # @rbs return: Integer
   def part2
-    raise NotImplementedError
+    program
+      .sort_by { -POSITIONS.fetch(it) }
+      .each_cons(2)
+      .sum { distance(it) }
+  end
+
+  private
+
+  # @rbs return: Array[String]
+  def program
+    ['r', *@input.strip.chars]
+  end
+
+  # @rbs pair: Array[String]
+  # @rbs return: Integer
+  def distance(pair)
+    ((POSITIONS.fetch(pair.at(1)) - POSITIONS.fetch(pair.at(0)) - 1) % SEQUENCE.size) + 1
   end
 end
