@@ -28,6 +28,14 @@ class Day04
 
   # @rbs return: Integer
   def part2
-    raise NotImplementedError
+    barcode = @input.split.join
+    barcode_array = barcode.chars
+
+    (2..barcode.size).find do |instructions|
+      barcode_array
+        .each_with_index
+        .group_by { |_char, index| index % instructions }
+        .values.map { |pairs| pairs.map(&:first) }.all? { |group| group.uniq.reject { it == '?' }.size <= 1 }
+    end || barcode.size
   end
 end
