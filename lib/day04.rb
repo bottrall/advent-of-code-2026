@@ -11,7 +11,19 @@ class Day04
 
   # @rbs return: Integer
   def part1
-    raise NotImplementedError
+    @input.split.sum do |barcode|
+      barcode_array = barcode.chars
+      unique_colors = barcode_array.uniq.reject { it == '?' }
+
+      next 1 if unique_colors.size <= 1
+
+      (2..barcode.size).find do |instructions|
+        unique_colors.repeated_permutation(instructions).any? do |combination|
+          candidate = combination.cycle.first(barcode.size)
+          barcode_array.zip(candidate).all? { |expected, actual| expected == '?' || expected == actual }
+        end
+      end
+    end
   end
 
   # @rbs return: Integer
