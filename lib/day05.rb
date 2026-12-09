@@ -1,46 +1,27 @@
 # frozen_string_literal: true
 
 class Day05
-  # @rbs @input: String
+  # @rbs @keypad: Keypad
 
   # @rbs input: String
   # @rbs return: void
   def initialize(input)
-    @input = input
+    @keypad = Keypad.new(input)
   end
 
   # @rbs return: Integer
-  def part1 = Part1.new(@input).solve
+  def part1 = Part1.new(@keypad).solve
 
   # @rbs return: Integer
-  def part2
-    raise NotImplementedError
-  end
+  def part2 = Part2.new(@keypad).solve
 
-  class Part1
-    # @rbs @input: String
+  class Keypad
+    attr_reader :buttons #: Array[String]
 
     # @rbs input: String
     # @rbs return: void
     def initialize(input)
-      @input = input
-    end
-
-    # @rbs return: Integer
-    def solve
-      calculate_all_permutations(@input.split.map { it.delete('[]') }).uniq.sum
-    end
-
-    private
-
-    # @rbs buttons: Array[String]
-    # @rbs return: Array[Integer]
-    def calculate_all_permutations(buttons)
-      (0..3).flat_map do |button_count|
-        buttons
-          .repeated_permutation(button_count)
-          .map { it.inject(0) { |result, button| calculate(result, button) } }
-      end
+      @buttons = input.split.map { it.delete('[]') }
     end
 
     # @rbs result: Integer
@@ -56,6 +37,62 @@ class Day05
       elsif button.start_with?('*') then result * button.delete('*').to_i
       else (result * 10) + button.to_i
       end
+    end
+  end
+
+  class Part1
+    # @rbs @keypad: Keypad
+
+    # @rbs keypad: Keypad
+    # @rbs return: void
+    def initialize(keypad)
+      @keypad = keypad
+    end
+
+    # @rbs return: Integer
+    def solve
+      calculate_all_permutations(@keypad.buttons).uniq.sum
+    end
+
+    private
+
+    # @rbs buttons: Array[String]
+    # @rbs return: Array[Integer]
+    def calculate_all_permutations(buttons)
+      (0..3).flat_map do |button_count|
+        buttons
+          .repeated_permutation(button_count)
+          .map { it.inject(0) { |result, button| @keypad.calculate(result, button) } }
+      end
+    end
+  end
+
+  class Part2
+    # @rbs @keypad: Keypad
+
+    # @rbs keypad: Keypad
+    # @rbs return: void
+    def initialize(keypad)
+      @keypad = keypad
+    end
+
+    # @rbs return: Integer
+    def solve
+      queue = [0]
+      visited = Set.new([0])
+
+      while queue.any?
+        next_value = queue.pop
+
+        raise '☹️' if next_value.nil?
+
+        @keypad.buttons
+               .map { @keypad.calculate(next_value, it) }
+               .filter { it < 10_000 }
+               .each { |value| queue.append(value) if visited.add?(value) }
+      end
+
+      visited.to_a.uniq.sum
     end
   end
 end
