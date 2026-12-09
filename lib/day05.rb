@@ -51,18 +51,17 @@ class Day05
 
     # @rbs return: Integer
     def solve
-      calculate_all_permutations(@keypad.buttons).uniq.sum
+      calculate_all_permutations.uniq.sum
     end
 
     private
 
-    # @rbs buttons: Array[String]
     # @rbs return: Array[Integer]
-    def calculate_all_permutations(buttons)
+    def calculate_all_permutations
       (0..3).flat_map do |button_count|
-        buttons
-          .repeated_permutation(button_count)
-          .map { it.inject(0) { |result, button| @keypad.calculate(result, button) } }
+        @keypad.buttons
+               .repeated_permutation(button_count)
+               .map { it.inject(0) { |result, button| @keypad.calculate(result, button) } }
       end
     end
   end
