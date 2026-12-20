@@ -1,5 +1,7 @@
 /.bundle/
 /tmp/
+/vendor/
+/.claude/worktrees/
 /.ruby-lsp/
 /inputs/
 .env
