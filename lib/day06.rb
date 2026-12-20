@@ -35,11 +35,6 @@ class Day06
     end
   end
 
-  # @rbs return: Integer
-  def part2
-    raise NotImplementedError
-  end
-
   private
 
   # @rbs return: Hash[Integer, Set[Integer]]

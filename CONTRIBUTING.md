@@ -17,6 +17,7 @@ Everything runs through `bin/`, never a tool directly.
 | Script                        | Does                                                                                                            |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `bin/setup`                   | installs dependencies on a fresh checkout                                                                       |
+| `bin/test [paths]`            | runs the tests; pass files to run only those                                                                    |
 | `bin/lint [--fix] [paths]`    | checks lint and formatting, and, without paths, fails on any suppression in the repo; `--fix` fixes what it can |
 | `bin/typecheck`               | type-checks the code                                                                                            |
 | `bin/check`                   | `bin/lint --fix`, then `bin/typecheck`, then `bin/test`: run it before calling a change done                    |

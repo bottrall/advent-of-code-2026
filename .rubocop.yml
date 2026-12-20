@@ -1,4 +1,5 @@
 plugins:
+  - rubocop-bottrall
   - rubocop-rbs_inline
 
 inherit_gem:
@@ -8,14 +9,7 @@ inherit_gem:
 
 inherit_mode:
   merge:
-    - Include
-
-AllCops:
-  Include:
-    - 'bin/run'
-  Exclude:
-    - 'tmp/**/*'
-    - 'vendor/**/*'
+    - Exclude
 
 Style/RbsInline:
   Mode: opt_out
