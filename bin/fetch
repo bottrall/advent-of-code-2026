@@ -7,11 +7,8 @@ if [ $# -ne 1 ]; then
   exit 1
 fi
 
-if [ -f .env ]; then
-  set -a
-  # shellcheck disable=SC1091
-  . ./.env
-  set +a
+if [ -z "${AOC_SESSION:-}" ] && [ -f .env ]; then
+  AOC_SESSION=$(sed -nE "s/^AOC_SESSION=[\"']?([^\"']*)[\"']?\$/\1/p" .env)
 fi
 
 if [ -z "${AOC_SESSION:-}" ]; then
