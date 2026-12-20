@@ -33,8 +33,8 @@ class Day05
       elsif button.include?('->')
         from, _, to = button.partition('->')
         result.to_s.gsub(from, to).to_i
-      elsif button.start_with?('/') then result / button.delete('/').to_i
-      elsif button.start_with?('*') then result * button.delete('*').to_i
+      elsif button.start_with?('/') then result / button.delete_prefix('/').to_i
+      elsif button.start_with?('*') then result * button.delete_prefix('*').to_i
       else (result * 10) + button.to_i
       end
     end
@@ -80,18 +80,14 @@ class Day05
       queue = [0]
       visited = Set.new([0])
 
-      while queue.any?
-        next_value = queue.pop
-
-        raise '☹️' if next_value.nil?
-
+      while (current = queue.pop)
         @keypad.buttons
-               .map { @keypad.calculate(next_value, it) }
+               .map { @keypad.calculate(current, it) }
                .filter { it < 10_000 }
                .each { |value| queue.append(value) if visited.add?(value) }
       end
 
-      visited.to_a.uniq.sum
+      visited.sum
     end
   end
 end

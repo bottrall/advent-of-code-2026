@@ -8,9 +8,15 @@ parts = ARGV[1] ? [Integer(ARGV[1], 10)] : [1, 2]
 name = format('day%02d', day)
 input = Input.new(day)
 
+solution_path = File.expand_path("../lib/#{name}.rb", __dir__)
+
+abort "lib/#{name}.rb doesn't exist: day #{day} has no solution yet" unless File.exist?(solution_path)
 abort "#{input.path} is empty: paste your input in or run bin/fetch #{day}" unless File.size?(input.path)
 
-require_relative "../lib/#{name}"
+require solution_path
 
 solution = Object.const_get(name.capitalize).new(input.read)
-parts.each { |part| puts "Part #{part}: #{solution.public_send(:"part#{part}")}" }
+parts.each do |part|
+  answer = :"part#{part}"
+  puts "Part #{part}: #{solution.respond_to?(answer) ? solution.public_send(answer) : 'no solution yet'}"
+end

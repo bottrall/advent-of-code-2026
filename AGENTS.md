@@ -11,6 +11,7 @@ Don't edit AGENTS.md unless the task asks for it. Its shared sections come from 
 | Script                        | What it does                                                                                                  |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `bin/setup`                   | Install dependencies on a fresh checkout                                                                      |
+| `bin/test [paths]`            | Run the tests; pass files to run only those                                                                   |
 | `bin/lint [--fix] [paths]`    | Check lint and formatting, and, without paths, fail on any suppression in the repo; `--fix` fixes what it can |
 | `bin/typecheck`               | Type-check the code                                                                                           |
 | `bin/check`                   | `bin/lint --fix`, `bin/typecheck`, `bin/test`: run before calling a change done                               |
@@ -18,9 +19,10 @@ Don't edit AGENTS.md unless the task asks for it. Its shared sections come from 
 
 ## Layout
 
-- `lib/dayNN.rb` holds day N's solution: a class `DayNN` built from the puzzle input, with `part1` and `part2` returning each part's answer.
+- `lib/dayNN.rb` holds day N's solution: a class `DayNN` built from the puzzle input, with `part1` and `part2` returning each part's answer. A part with no solution yet has no method, and a day with none has no file.
 - `lib/input.rb` finds and reads a day's puzzle input, `inputs/dayNN.txt`. Puzzle inputs stay out of git: `inputs/` is ignored.
 - `bin/fetch DAY` downloads a day's input using the `AOC_SESSION` cookie from `.env`, and `bin/run DAY [PART]` prints the answers.
+- `test/` mirrors `lib/`: `test/dayNN_test.rb` tests `lib/dayNN.rb` against the puzzle's worked examples, and shared test helpers live in `test/support/`.
 - Steep checks `lib/` in its inline mode (`inline: true` in the Steepfile): it reads the `# @rbs` annotations in `lib/` directly, so there's no `sig/generated` and no `bin/generate`.
 
 ## Code style
