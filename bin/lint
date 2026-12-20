@@ -2,13 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-opts=()
+opts=(--ignore-disable-comments)
 for arg in "$@"; do
-  if [ "$arg" = --fix ]; then
-    opts+=(-a)
-  else
-    opts+=("$arg")
-  fi
+  if [ "$arg" = --fix ]; then opts+=(-a); else opts+=("$arg"); fi
 done
-
-exec bundle exec rake lint RUBOCOP_OPTS="${opts[*]-}"
+bundle exec rake lint RUBOCOP_OPTS="${opts[*]}"

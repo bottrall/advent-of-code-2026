@@ -11,6 +11,8 @@ inherit_mode:
   merge:
     - Exclude
 
+# Steep checks only lib/ (inline mode, see Steepfile), so only lib/ carries
+# rbs-inline annotations; bin/run, the Rakefile and the tests have none to check.
 Style/RbsInline:
   Mode: opt_out
   Include:
